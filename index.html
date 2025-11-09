@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f2f2f2;
+}
+
+.container {
+  text-align: center;
+}
+
+.button {
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 8px;
+}
+
+.button1, .button2 {
+  background-color: #04AA6D; /* Green */
+}
+
+.button1.off, .button2.off {
+  background-color: #f44336; /* Red when OFF */
+}
+
+p {
+  font-size: 18px;
+  margin: 5px 0 20px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- GPIO 5 Button -->
+  <button class="button button1" id="gpioButton5" onclick="toggleGPIO('gpioButton5', 'gpioState5', 5)">ON</button>
+  <p id="gpioState5">GPIO - 5 State on</p>
+
+  <!-- GPIO 4 Button -->
+  <button class="button button2" id="gpioButton4" onclick="toggleGPIO('gpioButton4', 'gpioState4', 4)">ON</button>
+  <p id="gpioState4">GPIO - 4 State on</p>
+</div>
+
+<script>
+function toggleGPIO(buttonId, stateId, gpioNumber) {
+  const button = document.getElementById(buttonId);
+  const stateText = document.getElementById(stateId);
+
+  if (button.innerHTML === "ON") {
+    button.innerHTML = "OFF";
+    button.classList.add("off");
+    stateText.innerHTML = "GPIO - " + gpioNumber + " State off";
+  } else {
+    button.innerHTML = "ON";
+    button.classList.remove("off");
+    stateText.innerHTML = "GPIO - " + gpioNumber + " State on";
+  }
+}
+</script>
+
+</body>
+</html>
